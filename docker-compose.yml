@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  mlops-app:
+    build: .
+    ports:
+      - "8501:8501"
+      - "5000:5000"
+    volumes:
+      - .:/app
+    environment:
+      - MLFLOW_TRACKING_URI=http://0.0.0.0:5000
